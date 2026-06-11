@@ -57,6 +57,38 @@ def decide(state: dict, context: dict | None = None) -> dict:
   fail to `confidence: 0.0` rather than crash.
 - **Stdlib-only** — no third-party imports.
 
+## Connection standard — `ports.json`
+
+`ports.json` declares the organ's data contract per the orchestrator
+**CONNECTORS.md** connection standard:
+
+```json
+{
+  "inputs":  [{"name": "...", "type": "...", "required": false}, ...],
+  "outputs": [{"name": "prompts", "type": "object"}, {"name": "stage", "type": "string"}]
+}
+```
+
+Every input is `required: false` — the organ is a multi-stage decider where each
+stage reads a subset of state and `decide({})` is valid (fail-safe). Types are
+drawn from the vocabulary in `types.json`.
+
+> **Vendored `types.json`.** The canonical vocabulary lives at
+> `Data-Flow-Advisory/orchestrator` (`feat/drift-gate` branch, `types.json`),
+> which was **unreachable (HTTP 404)** at build time. This organ vendors the
+> JSON-primitive vocabulary it uses (`string`, `object`, `array`, …). No new
+> type was needed — every port maps to a standard primitive. Swap the vendored
+> file for a fetched/submoduled copy once the orchestrator branch is restored.
+
+`check_ports.py` enforces the standard:
+
+1. `ports.json` parses and has the right shape.
+2. Every declared type exists in `types.json`.
+3. `decide()` reads **exactly** the declared input names from `state`
+   (static AST scan of `state.get("…")`) and writes **exactly** the declared
+   output names under `output` (dynamic union over all samples + empty + a
+   fail-safe stage).
+
 ## Samples
 
 `samples/*.json` carry `{"state": ..., "context": ...}` payloads, one per stage.
@@ -70,7 +102,8 @@ cat samples/board_summary.json | python3 organ.py
 
 ```bash
 python3 check_contract.py          # contract shape on every sample + empty state
+python3 check_ports.py             # connection-standard ports contract
 python -m pip install pytest && python -m pytest -q
 ```
 
-CI (`.github/workflows/conformance.yml`) runs both on every push/PR.
+CI (`.github/workflows/conformance.yml`) runs all three on every push/PR.

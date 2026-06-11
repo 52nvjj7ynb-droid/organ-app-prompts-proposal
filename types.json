@@ -1,0 +1,10 @@
+{
+  "_comment": "Vendored connection-standard type vocabulary. The canonical source is orchestrator types.json (Data-Flow-Advisory/orchestrator @ feat/drift-gate), which was unreachable (HTTP 404) at build time, so this organ vendors the JSON-primitive vocabulary it depends on. Replace with a git-submodule / fetched copy once the orchestrator branch is restored. Every type used in ports.json MUST be a key here.",
+  "string": {"json_type": "string", "description": "A UTF-8 text value."},
+  "integer": {"json_type": "integer", "description": "A whole number."},
+  "number": {"json_type": "number", "description": "An integer or floating-point number."},
+  "boolean": {"json_type": "boolean", "description": "true or false."},
+  "object": {"json_type": "object", "description": "A JSON object (key/value map)."},
+  "array": {"json_type": "array", "description": "An ordered JSON list."},
+  "any": {"json_type": "any", "description": "A polymorphic value whose concrete JSON type varies by branch."}
+}

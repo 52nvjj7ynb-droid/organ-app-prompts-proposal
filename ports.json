@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    {"name": "stage", "type": "string", "required": false},
+    {"name": "discovery_artifact", "type": "object", "required": false},
+    {"name": "proposal_text", "type": "string", "required": false},
+    {"name": "current_html", "type": "string", "required": false},
+    {"name": "change_list", "type": "array", "required": false},
+    {"name": "feedback_text", "type": "string", "required": false},
+    {"name": "section_key", "type": "string", "required": false},
+    {"name": "section_current_text", "type": "string", "required": false},
+    {"name": "tenant_key_facts", "type": "array", "required": false}
+  ],
+  "outputs": [
+    {"name": "prompts", "type": "object"},
+    {"name": "stage", "type": "string"}
+  ]
+}

@@ -155,3 +155,16 @@ def test_cli_harness_runs():
     assert result.returncode == 0
     data = json.loads(result.stdout)
     assert data["output"]["stage"] == "revision"
+
+
+# --------------------------------------------------------------------------- #
+# Ports contract — invoke check_ports.py as the conformance job does
+# --------------------------------------------------------------------------- #
+def test_check_ports_passes():
+    result = subprocess.run(
+        [sys.executable, "check_ports.py"],
+        cwd=HERE,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
