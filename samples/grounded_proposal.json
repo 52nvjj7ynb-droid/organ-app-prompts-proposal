@@ -1,0 +1,24 @@
+{
+  "state": {
+    "stage": "grounded_proposal",
+    "discovery_artifact": {
+      "prospect_name": "AV Dawson",
+      "tenant_name": "DataFlow Advisory",
+      "elevator_pitch": "Cut manual dispatch coordination across the port.",
+      "problem_statement": "Dispatch is coordinated by phone and whiteboard, costing hours daily.",
+      "primary_users": [
+        {"role": "Dispatch coordinator", "what_they_need": "a live view of vehicle movements"}
+      ],
+      "modules": [
+        {"name": "Dispatch board", "purpose": "real-time movement tracking", "confidence": "high"}
+      ],
+      "transcript_excerpts": [
+        {"interview_id": "iv-12", "respondent_role": "Dispatch coordinator", "question": "How do you coordinate today?", "answer": "We use a whiteboard and a lot of phone calls."}
+      ],
+      "key_facts": [
+        {"theme": "operations", "fact": "3 hours/day lost to manual coordination", "evidence": "iv-12"}
+      ]
+    }
+  },
+  "context": {}
+}

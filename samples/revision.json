@@ -1,0 +1,10 @@
+{
+  "state": {
+    "stage": "revision",
+    "current_html": "<!DOCTYPE html><html><body><h2>ROI Case</h2><p>Saves time.</p></body></html>",
+    "change_list": [
+      {"section": "ROI Case", "change": "Quantify the time saving", "reason": "Board wants a concrete figure"}
+    ]
+  },
+  "context": {}
+}

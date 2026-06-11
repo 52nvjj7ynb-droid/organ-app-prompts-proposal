@@ -1,0 +1,12 @@
+{
+  "state": {
+    "stage": "amendment",
+    "feedback_text": "The exec summary says 'four hours' but we said three.",
+    "section_key": "exec_summary",
+    "section_current_text": "We will eliminate four hours of daily manual dispatch coordination.",
+    "tenant_key_facts": [
+      {"theme": "operations", "fact": "3 hours/day lost to manual coordination"}
+    ]
+  },
+  "context": {}
+}

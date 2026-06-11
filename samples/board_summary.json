@@ -1,0 +1,11 @@
+{
+  "state": {
+    "stage": "board_summary",
+    "proposal_text": "<!DOCTYPE html><html><body><h1>Proposal for AV Dawson</h1><h2>Executive Summary</h2><p>We will eliminate 3 hours of daily manual dispatch coordination.</p><h2>ROI Case</h2><p>3 hours/day saved per coordinator.</p></body></html>",
+    "discovery_artifact": {
+      "prospect_name": "AV Dawson",
+      "tenant_name": "AV Dawson Ltd"
+    }
+  },
+  "context": {}
+}
